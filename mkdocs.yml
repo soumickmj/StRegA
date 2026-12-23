@@ -1,0 +1,48 @@
+# The documentation site, built by Read the Docs (.readthedocs.yaml). Locally:
+#   pip install -r docs/requirements.txt && mkdocs serve
+site_name: StRegA
+site_description: Unsupervised anomaly segmentation in brain MRI with a compact context-encoding variational autoencoder. Research use only.
+repo_url: https://github.com/soumickmj/StRegA
+docs_dir: docs
+theme:
+  name: material
+  features:
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+plugins:
+  - search
+markdown_extensions:
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+validation:
+  links: {anchors: warn, unrecognized_links: warn}
+exclude_docs: |
+  requirements.txt
+nav:
+  - Home: index.md
+  - Get started:
+      - Requirements: requirements.md
+      - Container: container.md
+      - Python: python.md
+  - Manual:
+      - Prepare data: data.md
+      - Train: train.md
+      - Fine-tune: fine-tune.md
+      - Inference: inference.md
+      - Results: results.md
+      - Test: test.md
+  - Commands: commands.md

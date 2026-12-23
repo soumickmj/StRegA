@@ -1,0 +1,3 @@
+# Only the site generator, so Read the Docs needs neither torch nor this package.
+mkdocs==1.6.1
+mkdocs-material==9.8.3

@@ -34,11 +34,23 @@ python evaluate.py --predictions /path/to/predictions/ --ground_truth /path/to/g
                    --output results.csv --verbose
 ```
 
+## Container
+
+An Apptainer/Singularity image with the complete pipeline (FSL, HD-BET and the StRegA code): it prepares T2-weighted scans, trains, calibrates and runs StRegA without installing anything else. For each scan it gives an anomaly map, a segmentation, and true or false per slice and per volume. It has a menu and comes without trained weights. Research use only, non-commercial (contains FSL).
+
+```bash
+apptainer pull https://huggingface.co/soumickmj/StRegA-containers/resolve/main/strega-0.2.0.sif
+apptainer run --nv --bind /path/to/my/scans:/data:ro --bind $PWD:/work --pwd /work strega-0.2.0.sif
+```
+
+Manual: [requirements](docs/requirements.md), [container](docs/container.md), [train](docs/train.md), [fine-tune](docs/fine-tune.md), [inference](docs/inference.md), [results](docs/results.md), [test](docs/test.md), [commands](docs/commands.md).
+
 ## Information regarding this repo
 
 ### Code structure
 
 - `DEMO.md` - Comprehensive documentation for training and inference
+- `docs/` - Documentation of the method, the container and its results; the recipe of the container is in `container/`
 - `inference.py` - Standalone inference script for anomaly detection
 - `evaluate.py` - Evaluation script for computing metrics (Dice, F1, etc.)
 - `engine.py` and `train.py` are used to train new models with a custom data loader expected to iterate over slices of FSL segmented data on the 2D model
