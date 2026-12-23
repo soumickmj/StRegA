@@ -42,12 +42,19 @@ cd StRegA
 
 ### 2. Install Dependencies
 
+With [uv](https://docs.astral.sh/uv/) (recommended):
+
 ```bash
-pip install torch torchvision torchaudio
-pip install torchio nibabel h5py numpy scipy scikit-image matplotlib
-pip install transformers  # For HuggingFace model
-pip install wandb  # Optional: for experiment tracking
-pip install tqdm pandas seaborn
+uv venv --python 3.12 && . .venv/bin/activate
+uv pip install -r requirements.txt
+uv pip install wandb  # train.py imports it
+```
+
+With pip, conda or Poetry, make the environment as shown in [docs/python.md](docs/python.md#scripts-for-other-contrasts), then:
+
+```bash
+pip install -r requirements.txt
+pip install wandb  # train.py imports it
 ```
 
 ### 3. Verify Installation

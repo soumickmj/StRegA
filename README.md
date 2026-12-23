@@ -16,14 +16,28 @@ The name "StRegA" is inspired by the name of the Italian herb liquore with saffr
 - Paper experiment configurations
 - Evaluation metrics
 
+### Quick Start - Installation
+
+There are two ways: the [container](#container), which needs no installation, or Python:
+
+```bash
+git clone https://github.com/soumickmj/StRegA.git && cd StRegA
+uv venv --python 3.12 && . .venv/bin/activate      # uv: https://docs.astral.sh/uv/
+uv pip install -r requirements.txt
+```
+
+The same with pip, conda or Poetry: [docs/python.md](docs/python.md#scripts-for-other-contrasts).
+
 ### Quick Start - Inference
+
+The input is the segmentation that FSL FAST makes from a skull-stripped scan ([how to make it](docs/python.md#scripts-for-other-contrasts)).
 
 ```bash
 # Using HuggingFace pre-trained model
-python inference.py --input /path/to/brain_mri.nii.gz --output /path/to/results/
+python inference.py --input /path/to/brain_seg.nii.gz --output /path/to/results/
 
 # Using local checkpoint
-python inference.py --input /path/to/brain_mri.nii.gz --output /path/to/results/ \
+python inference.py --input /path/to/brain_seg.nii.gz --output /path/to/results/ \
                     --checkpoint /path/to/model.pth.tar
 ```
 
@@ -34,11 +48,23 @@ python evaluate.py --predictions /path/to/predictions/ --ground_truth /path/to/g
                    --output results.csv --verbose
 ```
 
+## Container
+
+An Apptainer/Singularity image with the complete pipeline (FSL, HD-BET and the StRegA code): it prepares T2-weighted scans, trains, calibrates and runs StRegA without installing anything else. For each scan it gives an anomaly map, a segmentation, and true or false per slice and per volume. It has a menu and comes without trained weights. Research use only, non-commercial (contains FSL).
+
+```bash
+apptainer pull https://huggingface.co/soumickmj/StRegA-containers/resolve/main/strega-0.2.0.sif
+apptainer run --nv --bind /path/to/my/scans:/data:ro --bind $PWD:/work --pwd /work strega-0.2.0.sif
+```
+
+Manual: [requirements](docs/requirements.md), [container](docs/container.md), [Python](docs/python.md), [prepare data](docs/data.md), [train](docs/train.md), [fine-tune](docs/fine-tune.md), [inference](docs/inference.md), [results](docs/results.md), [test](docs/test.md), [commands](docs/commands.md).
+
 ## Information regarding this repo
 
 ### Code structure
 
 - `DEMO.md` - Comprehensive documentation for training and inference
+- `docs/` - Documentation of the method, the container and its results; the recipe of the container is in `container/`
 - `inference.py` - Standalone inference script for anomaly detection
 - `evaluate.py` - Evaluation script for computing metrics (Dice, F1, etc.)
 - `engine.py` and `train.py` are used to train new models with a custom data loader expected to iterate over slices of FSL segmented data on the 2D model

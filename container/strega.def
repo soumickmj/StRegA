@@ -1,0 +1,45 @@
+Bootstrap: localimage
+From: {{ BASE }}
+
+# The StRegA image: the MIRTO base image (Python, FSL, HD-BET) plus the StRegA code. No weights. Offline.
+# Built by container/build.sh, on the base image and the code of MIRTO.
+
+%files
+    dist/mirto_uad-*.whl /opt/mirto/
+    licences /opt/mirto/licences
+    LICENSE /opt/mirto/licences/MIRTO-LICENSE.txt
+    NOTICE /opt/mirto/licences/MIRTO-NOTICE.txt
+
+%post
+    set -e
+    pip install --no-cache-dir --no-deps --force-reinstall /opt/mirto/mirto_uad-*.whl && rm /opt/mirto/*.whl
+    mirto upstream fetch --method strega --folder /opt/mirto/upstream
+    chmod -R a+rX /opt/mirto
+
+%runscript
+    exec strega "$@"
+
+%apprun preprocess
+    exec strega preprocess "$@"
+
+%apprun train
+    exec strega train "$@"
+
+%apprun infer
+    exec strega infer "$@"
+
+%labels
+    License Several, see `strega licences`. As a whole non-commercial because of FSL.
+
+%help
+    StRegA: unsupervised anomaly segmentation in brain MRI with an autoencoder on tissue maps. NO WEIGHTS INSIDE.
+    Research use only. Non-commercial (contains FSL).
+
+    Menu:      apptainer run --nv --bind /my/scans:/data:ro --bind $PWD:/work --pwd /work strega.sif
+    Prepare:   ... strega.sif preprocess --input-folder /data --output prepared
+    Train:     ... strega.sif train --data /data --output network
+    Run:       ... strega.sif infer --weights network --input /data/t2.nii.gz --output results
+    Licences:  ... strega.sif licences
+
+    Everything but the trained network is inside; no network connection is used.
+    FSL source code: /opt/fsl/src, licence: /opt/fsl/LICENCE.FSL.

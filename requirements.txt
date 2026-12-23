@@ -20,7 +20,7 @@ matplotlib>=3.4.0
 seaborn>=0.11.0
 
 # HuggingFace (for pretrained model)
-transformers>=4.20.0
+transformers>=4.20.0,<5
 
 # Optional: Experiment tracking
 # wandb>=0.12.0
