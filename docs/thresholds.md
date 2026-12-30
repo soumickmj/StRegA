@@ -59,7 +59,7 @@ Use this value for the other scans of the dataset, and test on scans that were n
 2. Copy the network out of the container, into a folder you can write to:
 
     ```bash
-    apptainer exec strega.sif cp -r /opt/mirto/weights/strega network
+    apptainer exec --bind $PWD:/work --pwd /work strega.sif cp -r /opt/mirto/weights/strega network
     chmod -R u+w network
     ```
 
