@@ -1,11 +1,18 @@
 # Inference
 
 ```bash
-strega infer --weights network --input /data/scan.nii.gz --output results      # one scan
-strega infer --weights network --input-folder /data/scans --output results     # a folder of scans
+strega infer --input /data/scan.nii.gz --output results      # one scan
+strega infer --input-folder /data/scans --output results     # a folder of scans
 ```
 
-`--weights` takes the output folder of [`strega train`](train.md), the folder downloaded from Hugging Face, or a checkpoint file.
+This runs the [trained network](container.md#the-network-inside) that comes along. For another network, add `--weights`:
+
+```bash
+strega infer --weights network --input /data/scan.nii.gz --output results
+```
+
+`--weights` takes the output folder of [`strega train`](train.md) or [`strega finetune`](fine-tune.md), the folder downloaded from Hugging Face,
+or a checkpoint file.
 
 Raw scans are prepared first. Add `--preprocessed` for scans that are skull-stripped and in SRI24 space.
 

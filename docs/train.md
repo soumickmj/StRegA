@@ -1,5 +1,7 @@
 # Train
 
+This page trains a network from the start. To continue from a trained one, see [fine-tune](fine-tune.md).
+
 Put scans of healthy people into one folder, then:
 
 ```bash

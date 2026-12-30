@@ -37,11 +37,13 @@ export FSLDIR=/path/to/fsl
 strega --help
 ```
 
-The trained network is a download of its own:
+The [trained network](container.md#the-network-inside) is a download of its own:
 
 ```bash
-hf download soumickmj/StRegA_cceVAE2D_Brain_MOOD_IXIT1_IXIT2_IXIPD --local-dir network
+mirto weights fetch --method strega
 ```
+
+After this, `strega infer` and `strega finetune` use it by default, as in the container.
 
 ## Scripts for other contrasts
 

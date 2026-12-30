@@ -50,11 +50,20 @@ python evaluate.py --predictions /path/to/predictions/ --ground_truth /path/to/g
 
 ## Container
 
-An Apptainer/Singularity image with the complete pipeline (FSL, HD-BET and the StRegA code): it prepares T2-weighted scans, trains, calibrates and runs StRegA without installing anything else. For each scan it gives an anomaly map, a segmentation, and true or false per slice and per volume. It has a menu and comes without trained weights. Research use only, non-commercial (contains FSL).
+An Apptainer/Singularity image with the complete pipeline (FSL, HD-BET, the StRegA code) and the StRegA network of the [MIRTO paper](https://arxiv.org/abs/2610.02136), trained on MOOD (T1) and IXI (T1 and T2). It runs StRegA on T2-weighted scans, fine-tunes the network (all weights, or LoRA) and trains new ones, without installing anything else. For each scan it gives an anomaly map, a segmentation, and true or false per slice and per volume. It has a menu. Research use only, non-commercial (contains FSL).
 
 ```bash
-apptainer pull https://huggingface.co/soumickmj/StRegA-containers/resolve/main/strega-0.2.0.sif
-apptainer run --nv --bind /path/to/my/scans:/data:ro --bind $PWD:/work --pwd /work strega-0.2.0.sif
+apptainer pull https://huggingface.co/soumickmj/StRegA-containers/resolve/main/strega-0.3.0.sif
+
+# a short name for the start line; /path/to/my/scans is called /data inside
+strega() { apptainer run --nv --bind /path/to/my/scans:/data:ro --bind $PWD:/work --pwd /work strega-0.3.0.sif "$@"; }
+
+strega                                                                    # menu
+strega infer --input /data/scan.nii.gz --output results                   # run the network
+strega finetune --data /data/healthy --output my_network                  # fine-tune it on scans of healthy people
+strega finetune --data /data/healthy --output my_network_lora --lora      # the same with LoRA
+strega train --data /data/healthy --output my_network_new                 # train a new one
+strega infer --weights my_network --input /data/scan.nii.gz --output results_mine
 ```
 
 Manual: [requirements](docs/requirements.md), [container](docs/container.md), [Python](docs/python.md), [prepare data](docs/data.md), [train](docs/train.md), [fine-tune](docs/fine-tune.md), [inference](docs/inference.md), [results](docs/results.md), [test](docs/test.md), [commands](docs/commands.md).

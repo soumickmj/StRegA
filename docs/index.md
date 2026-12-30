@@ -6,8 +6,7 @@ true or false per slice and per volume.
 
 Paper: [Computers in Biology and Medicine](https://doi.org/10.1016/j.compbiomed.2022.106093),
 [arXiv](https://arxiv.org/abs/2201.13271). Code: [GitHub](https://github.com/soumickmj/StRegA). Container:
-[Hugging Face](https://huggingface.co/soumickmj/StRegA-containers). Trained network:
-[Hugging Face](https://huggingface.co/soumickmj/StRegA_cceVAE2D_Brain_MOOD_IXIT1_IXIT2_IXIPD).
+[Hugging Face](https://huggingface.co/soumickmj/StRegA-containers). [Trained networks](container.md#the-network-inside).
 
 Research use only.
 
@@ -31,7 +30,7 @@ the KL divergence.
 | Get the container, or install in Python | [Container](container.md), [Python](python.md) |
 | Prepare scans | [Prepare data](data.md) |
 | Train on your own healthy scans | [Train](train.md) |
-| Continue from a trained network | [Fine-tune](fine-tune.md) |
+| Continue from a trained network, with all weights or LoRA | [Fine-tune](fine-tune.md) |
 | Run a network on scans | [Inference](inference.md) |
 | Read the output | [Results](results.md) |
 | Compare with labels | [Test](test.md) |
@@ -40,9 +39,11 @@ the KL divergence.
 ## The whole route
 
 ```bash
-strega preprocess --input-folder healthy --output prepared       # skull stripping, registration, tissue maps
-strega train --data prepared --output network                    # train, then calibrate
-strega infer --weights network --input scan.nii.gz --output results
+strega infer --input scan.nii.gz --output results                          # run the network that comes along
+
+strega preprocess --input-folder healthy --output prepared                 # skull stripping, registration, tissue maps
+strega finetune --data prepared --output network                           # fine-tune (or: strega train), then calibrate
+strega infer --weights network --input scan.nii.gz --output results_mine   # run your own network
 ```
 
 In the container, write the part after `strega` at the end of the [start line](container.md#start-it).

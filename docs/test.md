@@ -4,7 +4,7 @@ Testing compares the results with reference segmentations. Run inference with `-
 scan:
 
 ```bash
-strega infer --weights network --input-folder /data/scans --output results --keep-names
+strega infer --input-folder /data/scans --output results --keep-names
 ```
 
 The examples expect the reference of `scans/anna.nii.gz` at `labels/anna.nii.gz`, on the same grid as the scan.

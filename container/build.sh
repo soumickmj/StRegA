@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build the StRegA image:   container/build.sh /path/to/MIRTO
-# MIRTO is a copy of github.com/soumickmj/MIRTO with the HD-BET weights in weights/hdbet. Its base image (Python, FSL, HD-BET) is
+# MIRTO is a copy of github.com/soumickmj/MIRTO with the HD-BET weights in weights/hdbet and the StRegA weights in
+# weights/mirto/strega (mirto weights fetch --method strega --folder weights/mirto). Its base image (Python, FSL, HD-BET) is
 # built first if it is not there. Output: dist/strega-<version>.sif in that folder.
 # Needs apptainer (or singularity) and uv. SIF_BUILD_FLAGS=--fakeroot builds as a normal user.
 set -euo pipefail

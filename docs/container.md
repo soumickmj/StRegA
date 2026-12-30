@@ -1,6 +1,6 @@
 # Container
 
-One file with the complete pipeline: FSL, HD-BET, PyTorch and the StRegA code. After the download it works without internet.
+One file with the complete pipeline: FSL, HD-BET, PyTorch, the StRegA code and a trained network. After the download it works without internet.
 
 It is on Hugging Face:
 [huggingface.co/soumickmj/StRegA-containers](https://huggingface.co/soumickmj/StRegA-containers).
@@ -8,7 +8,7 @@ It is on Hugging Face:
 ## Get it
 
 ```bash
-apptainer pull strega.sif https://huggingface.co/soumickmj/StRegA-containers/resolve/main/strega-0.2.0.sif
+apptainer pull strega.sif https://huggingface.co/soumickmj/StRegA-containers/resolve/main/strega-0.3.0.sif
 ```
 
 `singularity` works in place of `apptainer` everywhere.
@@ -26,11 +26,12 @@ apptainer run --nv --bind /path/to/data:/data:ro --bind $PWD:/work --pwd /work s
 This opens a menu:
 
 ```text
-  1  Prepare scans
-  2  Train on scans of healthy people
-  3  Calibrate a trained network on other healthy people
-  4  Run a trained network on scans
-  5  Licences and how to cite
+  1  Run StRegA on scans
+  2  Fine-tune on scans of healthy people
+  3  Train from the start on scans of healthy people
+  4  Calibrate a trained network on other healthy people
+  5  Only prepare scans
+  6  Licences and how to cite
 ```
 
 ## Give a command
@@ -39,7 +40,7 @@ Write a command at the end of the start line, in place of the menu:
 
 ```bash
 apptainer run --nv --bind /path/to/data:/data:ro --bind $PWD:/work --pwd /work strega.sif \
-    infer --weights network --input /data/scan.nii.gz --output results
+    infer --input /data/scan.nii.gz --output results
 ```
 
 The other pages show commands as `strega infer ...`. In the container, leave the word `strega` out. A short name for the start line
@@ -47,25 +48,35 @@ saves typing:
 
 ```bash
 strega() { apptainer run --nv --bind /path/to/data:/data:ro --bind $PWD:/work --pwd /work strega.sif "$@"; }
-strega infer --weights network --input /data/scan.nii.gz --output results
+strega infer --input /data/scan.nii.gz --output results
 ```
 
-## Trained network
+## The network inside
 
-The container holds no weights. [Train](train.md) a network, or download the one trained on MOOD and IXI:
+The container holds the StRegA network of the [MIRTO paper](https://arxiv.org/abs/2610.02136). It was trained on healthy brains from MOOD (T1) and
+IXI (T1 and T2), and is calibrated for T2-weighted scans. On Hugging Face it is
+[soumickmj/MIRTO-StRegA](https://huggingface.co/soumickmj/MIRTO-StRegA).
+
+Another network, trained on MOOD (T1) and IXI (T1, T2 and PD), is at
+[StRegA_cceVAE2D_Brain](https://huggingface.co/soumickmj/StRegA_cceVAE2D_Brain_MOOD_IXIT1_IXIT2_IXIPD). Download it and name its folder with `--weights`, see
+[fine-tune](fine-tune.md#the-network-to-start-from).
+
+## Train and fine-tune
+
+Everything for training is in the container, and so is the trained network:
 
 ```bash
-apptainer exec --bind $PWD:/work --pwd /work strega.sif \
-    env HF_HUB_OFFLINE=0 hf download soumickmj/StRegA_cceVAE2D_Brain_MOOD_IXIT1_IXIT2_IXIPD --local-dir network
+strega finetune --data /data/healthy --output network                 # continue the training of all weights
+strega finetune --data /data/healthy --output network_lora --lora     # LoRA
+strega train --data /data/healthy --output network_new                # start from the beginning
 ```
 
-Give the folder with `--weights network`. The downloaded network has no calibration yet:
-[`strega calibrate`](train.md#calibrate) makes it from healthy scans. Without it, give a `--threshold`.
+See [fine-tune](fine-tune.md) and [train](train.md).
 
 ## Build it yourself
 
 You need Apptainer or Singularity, [uv](https://docs.astral.sh/uv/), and a copy of the MIRTO repository with the HD-BET weights in
-`weights/hdbet/`.
+`weights/hdbet/` and the network in `weights/mirto/strega/` (`mirto weights fetch --method strega --folder weights/mirto`).
 
 ```bash
 git clone https://github.com/soumickmj/MIRTO

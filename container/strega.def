@@ -1,7 +1,7 @@
 Bootstrap: localimage
 From: {{ BASE }}
 
-# The StRegA image: the MIRTO base image (Python, FSL, HD-BET) plus the StRegA code. No weights. Offline.
+# The StRegA image: the MIRTO base image (Python, FSL, HD-BET) plus the StRegA code and a trained network. Offline.
 # Built by container/build.sh, on the base image and the code of MIRTO.
 
 %files
@@ -9,6 +9,7 @@ From: {{ BASE }}
     licences /opt/mirto/licences
     LICENSE /opt/mirto/licences/MIRTO-LICENSE.txt
     NOTICE /opt/mirto/licences/MIRTO-NOTICE.txt
+    weights/mirto/strega /opt/mirto/weights/strega
 
 %post
     set -e
@@ -25,21 +26,26 @@ From: {{ BASE }}
 %apprun train
     exec strega train "$@"
 
+%apprun finetune
+    exec strega finetune "$@"
+
 %apprun infer
     exec strega infer "$@"
 
 %labels
+    Version 0.3.0
     License Several, see `strega licences`. As a whole non-commercial because of FSL.
 
 %help
-    StRegA: unsupervised anomaly segmentation in brain MRI with an autoencoder on tissue maps. NO WEIGHTS INSIDE.
+    StRegA: unsupervised anomaly segmentation in brain MRI with an autoencoder on tissue maps.
     Research use only. Non-commercial (contains FSL).
 
     Menu:      apptainer run --nv --bind /my/scans:/data:ro --bind $PWD:/work --pwd /work strega.sif
-    Prepare:   ... strega.sif preprocess --input-folder /data --output prepared
-    Train:     ... strega.sif train --data /data --output network
-    Run:       ... strega.sif infer --weights network --input /data/t2.nii.gz --output results
+    Run:       ... strega.sif infer --input /data/t2.nii.gz --output results
+    Fine-tune: ... strega.sif finetune --data /data/healthy --output my_strega        (add --lora for LoRA)
+    Train:     ... strega.sif train --data /data/healthy --output my_strega
+    Own model: ... strega.sif infer --weights my_strega --input /data/t2.nii.gz --output results
     Licences:  ... strega.sif licences
 
-    Everything but the trained network is inside; no network connection is used.
+    Everything is inside; no network connection is used.
     FSL source code: /opt/fsl/src, licence: /opt/fsl/LICENCE.FSL.

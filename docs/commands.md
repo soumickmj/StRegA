@@ -6,6 +6,7 @@
 | --- | --- |
 | [`preprocess`](#preprocess) | Skull stripping, registration to SRI24, tissue map |
 | [`train`](#train) | Train on scans of healthy people, then calibrate |
+| [`finetune`](#finetune) | Continue the training of a network, with all weights or LoRA |
 | [`calibrate`](#calibrate) | Set the thresholds of a trained network |
 | [`infer`](#infer) | Run a trained network on scans |
 | `licences` | Licences and how to cite |
@@ -37,6 +38,15 @@
 | `--seed` | Seed of the random numbers |
 | `--device` | `auto`, `cuda` or `cpu` |
 
+## finetune
+
+The options of [`train`](#train), and:
+
+| Option | Meaning |
+| --- | --- |
+| `--weights` | The network to start from. The default is the [network that comes along](container.md#the-network-inside) |
+| `--lora` | Keep the weights fixed and train an addition of low rank. A number after it sets the rank |
+
 ## calibrate
 
 | Option | Meaning |
@@ -50,7 +60,7 @@
 
 | Option | Meaning |
 | --- | --- |
-| `--weights` | Folder of the network, or a checkpoint file |
+| `--weights` | Folder of the network, or a checkpoint file. The default is the [network that comes along](container.md#the-network-inside) |
 | `--input` | One scan: a NIfTI file, or the folder of one DICOM series |
 | `--input-folder` | A folder of scans, in place of `--input` |
 | `--output` | New folder for the results |
