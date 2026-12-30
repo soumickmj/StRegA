@@ -54,7 +54,8 @@ strega infer --input /data/scan.nii.gz --output results
 ## The network inside
 
 The container holds the StRegA network of the [MIRTO paper](https://arxiv.org/abs/2610.02136). It was trained on healthy brains from MOOD (T1) and
-IXI (T1 and T2), and is calibrated for T2-weighted scans. On Hugging Face it is
+IXI (T1 and T2), and is calibrated for T2-weighted scans. Orientation of the T2 training volumes: `LAS` (the array axes point to left,
+anterior and superior). On Hugging Face it is
 [soumickmj/MIRTO-StRegA](https://huggingface.co/soumickmj/MIRTO-StRegA).
 
 Another network, trained on MOOD (T1) and IXI (T1, T2 and PD), is at
