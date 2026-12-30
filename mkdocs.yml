@@ -44,5 +44,6 @@ nav:
       - Fine-tune: fine-tune.md
       - Inference: inference.md
       - Results: results.md
+      - Thresholds and calibration: thresholds.md
       - Test: test.md
   - Commands: commands.md

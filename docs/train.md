@@ -52,3 +52,5 @@ scans. To repeat it with other healthy scans, or to calibrate a downloaded netwo
 ```bash
 strega calibrate --weights network --data /data/more_healthy
 ```
+
+All steps for your own dataset: [Thresholds and calibration](thresholds.md#calibrate-on-your-dataset).

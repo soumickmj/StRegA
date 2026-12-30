@@ -22,6 +22,17 @@ Research use only.
 During training, parts of every slice are masked and have to be filled in (*context encoding*), next to the usual reconstruction and
 the KL divergence.
 
+## Good to know
+
+- **Contrast.** The network in the container was studied on T2-weighted scans. You are welcome to try other contrasts, and we would like to
+  hear about the results in an [issue](https://github.com/soumickmj/StRegA/issues). [Calibrate](thresholds.md#calibrate-on-your-dataset) the
+  network for the new contrast first.
+- **Slices.** From our experiments so far, we recommend thin slices.
+- **Preparation.** Look at the pictures in `report.html` to see that the brain is cut out well and lies the right way round.
+- **Method.** The rebuilt tissue maps can be over-smooth, small lesions can be missed, and the result depends on the tissue map of FSL FAST.
+- **CPU and GPU.** They draw different random numbers from the same seed, so the maps can differ. Use the same kind of device for all scans
+  that you compare.
+
 ## Manual
 
 | You want to | Go to |
@@ -33,6 +44,7 @@ the KL divergence.
 | Continue from a trained network, with all weights or LoRA | [Fine-tune](fine-tune.md) |
 | Run a network on scans | [Inference](inference.md) |
 | Read the output | [Results](results.md) |
+| Choose a threshold, or calibrate on your dataset | [Thresholds and calibration](thresholds.md) |
 | Compare with labels | [Test](test.md) |
 | Look up an option | [Commands](commands.md) |
 

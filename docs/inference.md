@@ -27,7 +27,7 @@ Raw scans are prepared first. Add `--preprocessed` for scans that are skull-stri
 | `--device` | `cuda` or `cpu` |
 
 `--budget` needs a [calibrated](train.md#calibrate) network. Without calibration, the map is the plain difference between the rebuilt and
-the given tissue map, and `--threshold` sets the cut.
+the given tissue map, and `--threshold` sets the cut. [Thresholds and calibration](thresholds.md) shows how to find a threshold for your data.
 
 ## What you get
 
